@@ -75,6 +75,27 @@ class DashboardTest extends TestCase
         $response->assertSee('Pungutan liar')->assertDontSee('Sungai tercemar');
     }
 
+    public function test_agency_filter_applies_to_list_and_statistics(): void
+    {
+        $file = $this->seedRows();
+        $file->rows()->create([
+            'row_number' => 99,
+            'text_hash' => sha1('Jalan rusak'),
+            'text' => 'Jalan rusak',
+            'content' => 'Jalan rusak di depan sekolah.',
+            'agency' => 'KEMENTERIAN PEKERJAAN UMUM',
+            'report_status' => 'Terverifikasi',
+            'category' => 'Social',
+        ]);
+
+        $response = $this->get(route('esg.dashboard', ['agency' => 'KEMENTERIAN PEKERJAAN UMUM']))->assertOk();
+
+        $this->assertSame(1, $response->viewData('rows')->total());
+        $this->assertSame(1, $response->viewData('stats')['total']);
+        $this->assertEquals(['KEMENTERIAN PEKERJAAN UMUM', 'PEMERINTAH KABUPATEN TORAJA UTARA'], $response->viewData('agencies')->all());
+        $response->assertSee('Jalan rusak di depan sekolah.')->assertDontSee('Sungai tercemar');
+    }
+
     public function test_report_fields_are_extracted_from_excel_row(): void
     {
         $header = ['Tracking ID', 'Tanggal Laporan Masuk', 'Judul Laporan', 'Isi Laporan Awal', 'Isi Laporan Akhir', 'Instansi Induk', 'Instansi Terdisposisi', 'Status Laporan'];

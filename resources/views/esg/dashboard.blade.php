@@ -100,6 +100,14 @@
                     @endforeach
                 </select>
             </label>
+            <label>Instansi tujuan
+                <input type="search" name="agency" list="agency-options" value="{{ $filters['agency'] ?? '' }}" placeholder="Semua instansi" autocomplete="off">
+                <datalist id="agency-options">
+                    @foreach ($agencies as $a)
+                        <option value="{{ $a }}"></option>
+                    @endforeach
+                </datalist>
+            </label>
             <label>Dari tanggal <input type="date" name="from" value="{{ $filters['from'] ?? '' }}"></label>
             <label>Sampai tanggal <input type="date" name="to" value="{{ $filters['to'] ?? '' }}"></label>
             <label>Cari <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Isi laporan / instansi"></label>

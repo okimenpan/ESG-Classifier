@@ -17,6 +17,7 @@ class DashboardController extends Controller
             'file' => ['nullable', 'integer'],
             'category' => ['nullable', 'string', 'max:20'],
             'status' => ['nullable', 'string', 'max:100'],
+            'agency' => ['nullable', 'string', 'max:255'],
             'from' => ['nullable', 'date'],
             'to' => ['nullable', 'date'],
             'q' => ['nullable', 'string', 'max:200'],
@@ -34,6 +35,7 @@ class DashboardController extends Controller
             'stats' => $this->statusCategoryStats($filters),
             'filters' => $filters,
             'files' => EsgFile::latest()->get(['id', 'original_name']),
+            'agencies' => EsgRow::query()->whereNotNull('agency')->distinct()->orderBy('agency')->pluck('agency'),
             'statuses' => EsgRow::query()->whereNotNull('report_status')->distinct()->orderBy('report_status')->pluck('report_status'),
             'categories' => array_values(config('esg.categories')),
         ]);
@@ -84,6 +86,7 @@ class DashboardController extends Controller
                 ? $q->whereNull('category')
                 : $q->where('category', $category))
             ->when($filters['status'] ?? null, fn (Builder $q, $status) => $q->where('report_status', $status))
+            ->when($filters['agency'] ?? null, fn (Builder $q, $agency) => $q->where('agency', $agency))
             ->when($filters['from'] ?? null, fn (Builder $q, $from) => $q->where('report_date', '>=', $from))
             ->when($filters['to'] ?? null, fn (Builder $q, $to) => $q->where('report_date', '<=', $to))
             ->when($filters['q'] ?? null, fn (Builder $q, $search) => $q->where(fn (Builder $q) => $q
