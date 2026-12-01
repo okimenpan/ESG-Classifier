@@ -28,6 +28,17 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'ldap' => [
+        'hosts' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('LDAP_HOSTS', 'ldap-d.menpan.go.id'))
+        ))),
+        'base_dn' => env('LDAP_BASE_DN', 'ou=people,dc=menpan,dc=go,dc=id'),
+        'domain' => env('LDAP_EMAIL_DOMAIN', 'menpan.go.id'),
+        'start_tls' => (bool) env('LDAP_START_TLS', true),
+        'timeout' => (int) env('LDAP_TIMEOUT', 5),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

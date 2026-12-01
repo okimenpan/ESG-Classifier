@@ -71,7 +71,10 @@
             <h1>Dashboard ESG</h1>
             <div class="muted">Hasil klasifikasi laporan ke kategori Environment, Social, dan Governance.</div>
         </div>
-        <a class="btn light" href="{{ route('esg.index') }}">&larr; Upload &amp; proses file</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn light" href="{{ route('esg.index') }}">&larr; Upload &amp; proses file</a>
+            <form method="post" action="{{ route('logout') }}" style="display:inline">@csrf<button type="submit" class="btn light">Keluar ({{ auth()->user()->name }})</button></form>
+        </div>
     </div>
 
     <div class="card">

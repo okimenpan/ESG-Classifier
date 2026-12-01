@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\EsgFile;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -11,6 +12,13 @@ use Tests\TestCase;
 class DownloadTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     private function file(string $status, ?string $content): EsgFile
     {

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\EsgFile;
+use App\Models\User;
 use App\Services\ExcelHelper;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -10,6 +11,13 @@ use Tests\TestCase;
 class DashboardTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     private function seedRows(): EsgFile
     {

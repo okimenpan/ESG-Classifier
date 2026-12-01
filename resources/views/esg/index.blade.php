@@ -40,7 +40,10 @@
             <h1>ESG Classifier</h1>
             <div class="muted">Klasifikasi laporan ke kategori <b>Environment</b>, <b>Social</b>, atau <b>Governance</b> menggunakan AI ({{ config('esg.ai.model') }}).</div>
         </div>
-        <a class="btn" href="{{ route('esg.dashboard') }}">Dashboard &rarr;</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn" href="{{ route('esg.dashboard') }}">Dashboard &rarr;</a>
+            <form method="post" action="{{ route('logout') }}" style="display:inline">@csrf<button type="submit" class="btn light">Keluar ({{ auth()->user()->name }})</button></form>
+        </div>
     </div>
 
     @if (session('ok'))<div class="flash">{{ session('ok') }}</div>@endif
